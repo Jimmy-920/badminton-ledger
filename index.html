@@ -216,16 +216,45 @@ h1,h2,h3,p,ul{margin-top:0}
 .stat-cell strong{display:block;font-size:1.4rem;line-height:1.2;margin-top:3px}
 .text-note{font-size:.88rem;line-height:1.8;color:var(--ink);margin:0}
 .text-note strong{color:var(--blue-deep)}
-.risk-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:start}
-.risk-copy{font-size:.92rem;line-height:1.85;color:var(--muted);margin:0}
-.risk-copy strong{color:var(--ink)}
-.risk-foot{font-size:.76rem;line-height:1.65;color:var(--muted);margin-top:10px}
+.tool-entry{display:inline-block;margin-top:7px;border:1px solid var(--blue);background:var(--white);color:var(--blue);padding:7px 12px;font-size:.86rem}
+.tool-entry:hover{background:var(--blue);color:var(--white)}
+.calc-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(310px,.92fr);gap:28px;align-items:start}
+.calc-panel{border-top:1px solid var(--blue);padding-top:14px;min-width:0}
+.calc-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.calc-field{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted)}
+.calc-field input,.calc-field select{width:100%;border:1px solid var(--line);background:var(--white);padding:8px 9px;font-family:inherit;font-size:.95rem;line-height:1.3;color:var(--ink)}
+.calc-field input:focus,.calc-field select:focus{outline:3px solid var(--yellow);outline-offset:1px}
+.calc-formula{font-size:.76rem;line-height:1.75;color:var(--muted);border-top:1px solid var(--line-soft);padding-top:10px;margin:14px 0 0}
+.calc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-block;border:1px solid var(--blue);background:var(--white);color:var(--blue);padding:8px 11px;font-family:inherit;font-size:.8rem;cursor:pointer}
+.btn:hover{background:var(--blue);color:var(--white)}
+.btn--primary{background:var(--blue);color:var(--white)}
+.btn--primary:hover{background:var(--blue-deep)}
+.calc-result{border-top:1px solid var(--blue);padding-top:14px;min-width:0}
+.calc-result>.block-title{margin-bottom:6px}
+.calc-net-label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:2px}
+.calc-net{font-size:clamp(2.3rem,3.6vw,3.2rem);line-height:1.15;font-weight:700;color:var(--blue-deep)}
+.calc-margin{display:block;font-size:.8rem;color:var(--muted);margin-top:3px}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-soft);margin-top:12px}
+.calc-item{padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.calc-item:nth-child(odd){padding-right:10px}
+.calc-item:nth-child(even){padding-left:10px;border-left:1px solid var(--line-soft)}
+.calc-item span{display:block;font-size:.76rem;color:var(--muted)}
+.calc-item strong{display:block;font-size:1.05rem;line-height:1.35;font-weight:700;margin-top:2px}
+.calc-hint{font-size:.76rem;line-height:1.65;color:var(--muted);margin:10px 0 0}
+.calc-status{font-size:.76rem;line-height:1.6;color:var(--blue);min-height:1.3em;margin:8px 0 0}
+.calc-block{margin-top:28px}
+.calc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.calc-head .block-title{margin:0}
+.calc-foot{font-size:.76rem;line-height:1.7;color:var(--muted);margin:10px 0 0}
+.calc-price-input{width:90px;border:1px solid var(--line);background:var(--white);padding:5px 6px;font-family:inherit;font-size:.9rem;text-align:right}
+.calc-price-input:focus{outline:3px solid var(--yellow);outline-offset:1px}
 @media(max-width:1100px){
   .section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .kpi:nth-child(4){border-left:0;padding-left:0}
   .kpi:nth-child(n+4){border-top:1px solid var(--line-soft)}
-  .sku-layout,.channels-layout,.month-layout,.cost-layout,.risk-layout{grid-template-columns:1fr}
+  .sku-layout,.channels-layout,.month-layout,.cost-layout,.calc-layout{grid-template-columns:1fr}
   .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .info-item:nth-child(3){border-left:0;padding-left:0}
   .info-item:nth-child(n+3){border-top:1px solid var(--line-soft)}
@@ -244,6 +273,8 @@ h1,h2,h3,p,ul{margin-top:0}
   .kpi:nth-child(even){border-left:1px solid var(--line-soft)}
   .kpi:nth-child(n+3){border-top:1px solid var(--line-soft)}
   .mini-stat{padding:0 12px}
+  .calc-form{grid-template-columns:1fr}
+  .calc-head{align-items:flex-start}
   .chart-frame{height:340px}
   .chart-frame--month{height:315px}
   .chart-frame--donut{height:265px}
@@ -268,14 +299,14 @@ h1,h2,h3,p,ul{margin-top:0}
       <header class="home-head">
         <h1 id="home-title">羽毛球独立转售账本</h1>
         <p class="home-sub">2025年4月—12月 · 独立经营 · 128单 / 288筒 / 9个型号</p>
-        <p class="home-hint">点击下方栏目，查看该栏目的数据、图表和经营提示。</p>
+        <p class="home-hint">选择栏目查看数据与经营动作。</p>
       </header>
       <nav class="section-grid" id="sections" aria-label="经营栏目">
         <a class="section-card" href="#/overview">
           <span class="card-no">01</span>
           <h2>经营总览</h2>
           <p class="card-stat">128单 · 288筒 · 营收 ¥55,584</p>
-          <p class="card-desc">净回报 ¥4,100（含本人时间）</p>
+          <p class="card-desc">净回报 ¥4,100</p>
           <span class="card-go">查看详情 →</span>
         </a>
         <a class="section-card" href="#/sku">
@@ -320,17 +351,17 @@ h1,h2,h3,p,ul{margin-top:0}
           <p class="card-desc">期间费用 ¥2,236；净回报 ¥4,100</p>
           <span class="card-go">查看详情 →</span>
         </a>
-        <a class="section-card" href="#/risk">
+        <a class="section-card" href="#/calculator">
           <span class="card-no">08</span>
-          <h2>情景压力</h2>
-          <p class="card-stat">基准净回报 ¥4,100</p>
-          <p class="card-desc">组合压力下约 ¥2,227</p>
+          <h2>利润核算</h2>
+          <p class="card-stat">按型号记录进价</p>
+          <p class="card-desc">输入售价、筒数、邮费，算毛利与净利</p>
           <span class="card-go">查看详情 →</span>
         </a>
       </nav>
       <footer class="home-foot">
         <span>数据来源：项目经营记录与经营数据复算表</span>
-        <span>2025.04—12 · 独立经营 · 净回报含本人时间</span>
+        <span>2025.04—12 · 独立经营</span>
       </footer>
     </div>
   </section>
@@ -341,17 +372,18 @@ h1,h2,h3,p,ul{margin-top:0}
       <header class="view-top">
         <h2 id="title-overview">经营总览</h2>
         <p>2025年4—12月 · 独立经营 · 9个型号 · 7个出货月</p>
+        <a class="tool-entry" href="#/calculator">打开利润核算工具 →</a>
       </header>
       <div class="tips">
-        <h3>经营提示</h3>
+        <h3>经营动作</h3>
         <ul>
-          <li>红超、AS05、F2 三款合计占销量 71.9%，是动销主力；备货和推荐优先保证这三款。</li>
-          <li>6月、11月停售；4—5月、7—9月、10月1—10日、12月是实际出货窗口，备货按四个窗口安排。</li>
+          <li>主销款备货：红超、AS05、F2；三款合计207筒，占销量71.9%。</li>
+          <li>出货窗口：4—5月、7—9月、10月1—10日、12月；6月、11月停售。</li>
         </ul>
       </div>
       <div class="kpi-grid" aria-label="核心经营指标">
         <article class="kpi"><div class="kpi-label">营业收入</div><div class="kpi-value">¥55,584</div><div class="kpi-note">288筒 × 均价193元</div></article>
-        <article class="kpi"><div class="kpi-label">净回报</div><div class="kpi-value">¥4,100</div><div class="kpi-note">含本人时间，不另计本人工资</div></article>
+        <article class="kpi"><div class="kpi-label">净回报</div><div class="kpi-value">¥4,100</div><div class="kpi-note">扣除采购、包装、运费、平台费、推广与会员</div></article>
         <article class="kpi"><div class="kpi-label">成交订单</div><div class="kpi-value">128</div><div class="kpi-note">不含5单退货</div></article>
         <article class="kpi"><div class="kpi-label">成交筒数</div><div class="kpi-value">288</div><div class="kpi-note">退回7筒二次销售已包含</div></article>
         <article class="kpi"><div class="kpi-label">毛利率</div><div class="kpi-value">11.4%</div><div class="kpi-note">毛利 ¥6,336</div></article>
@@ -366,12 +398,12 @@ h1,h2,h3,p,ul{margin-top:0}
         <div class="mini-stat"><span>单均净利</span><strong>约¥32</strong></div>
       </div>
       <div class="panel">
-        <h3 class="block-title">库存与资金</h3>
+        <h3 class="block-title">库存与周转</h3>
         <div class="info-grid">
           <div class="info-item"><span>采购批次</span><strong>7批</strong><small>单批36—48筒</small></div>
           <div class="info-item"><span>平均库存</span><strong>36筒</strong><small>270天经营期口径</small></div>
-          <div class="info-item"><span>周转天数</span><strong>约34天</strong><small>期末库存0筒</small></div>
-          <div class="info-item"><span>平均经营资金</span><strong>约6,000—6,200元</strong><small>未逐笔清点</small></div>
+          <div class="info-item"><span>周转天数</span><strong>约34天</strong><small>年周转约8次</small></div>
+          <div class="info-item"><span>期末库存</span><strong>0筒</strong><small>全年采购288筒、销售288筒</small></div>
         </div>
       </div>
     </div>
@@ -385,10 +417,10 @@ h1,h2,h3,p,ul{margin-top:0}
         <p>9个型号 · 售价、采购价与销量</p>
       </header>
       <div class="tips">
-        <h3>经营提示</h3>
+        <h3>经营动作</h3>
         <ul>
-          <li>红超销量 79筒、单筒毛利 25元，销量与单筒毛利都处在高位，适合作为主推款。</li>
-          <li>金红超 1筒、F1 8筒，销量最低；补货时控制这两款的数量。</li>
+          <li>主推款：红超；销量79筒，单筒毛利25元。</li>
+          <li>控制补货：金红超1筒、F1 8筒。</li>
         </ul>
       </div>
       <div class="sku-layout">
@@ -435,10 +467,10 @@ h1,h2,h3,p,ul{margin-top:0}
         <p>4个成交渠道 · 128单、288筒、营收 ¥55,584</p>
       </header>
       <div class="tips">
-        <h3>经营提示</h3>
+        <h3>经营动作</h3>
         <ul>
-          <li>院队 / 俱乐部团购只有6单，却贡献48筒，单均8筒；复购提醒优先覆盖这一渠道。</li>
-          <li>闲鱼线上散客订单最多（55单、90筒），单均1.64筒；散客单笔筒数偏低，适合用3筒包邮引导。</li>
+          <li>复购提醒：院队 / 俱乐部团购；6单、48筒，单均8筒。</li>
+          <li>加量引导：闲鱼线上散客；55单、90筒，单均1.64筒；3筒及以上包邮。</li>
         </ul>
       </div>
       <div class="channels-layout">
@@ -461,7 +493,7 @@ h1,h2,h3,p,ul{margin-top:0}
             <div class="detail-cell"><span>营收</span><strong id="channelDetailRevenue">¥9,264</strong></div>
             <div class="detail-cell"><span>成交订单占比</span><strong id="channelDetailOrderShare">4.7%</strong></div>
           </div>
-          <p class="channel-note" id="channelDetailNote">这6单来自熟人介绍，按正常市场价报价；给对接朋友两瓶饮料作为返利（未计入成本）；后续有复购提醒。</p>
+          <p class="channel-note" id="channelDetailNote">院队 / 俱乐部团购6单来自熟人介绍，按正常市场价报价；对接朋友两瓶饮料作为返利（未计入成本）；后续有复购提醒。</p>
         </aside>
       </div>
     </div>
@@ -475,10 +507,10 @@ h1,h2,h3,p,ul{margin-top:0}
         <p>9个月 · 7个出货月 · 6月、11月停售</p>
       </header>
       <div class="tips">
-        <h3>经营提示</h3>
+        <h3>经营动作</h3>
         <ul>
-          <li>7—9月合计56单，是四段中最高；旺季前要保证库存。</li>
-          <li>6月、11月停售；4—5月和10月1—10日是相邻的两个出货窗口，提前安排采购和发货。</li>
+          <li>旺季备货：7—9月；56单。</li>
+          <li>停售月：6月、11月；出货窗口为4—5月、7—9月、10月1—10日、12月。</li>
         </ul>
       </div>
       <div class="month-layout">
@@ -517,10 +549,10 @@ h1,h2,h3,p,ul{margin-top:0}
         <p>128单、288筒 · 1—2筒与3筒及以上</p>
       </header>
       <div class="tips">
-        <h3>经营提示</h3>
+        <h3>经营动作</h3>
         <ul>
-          <li>3筒及以上包邮，42单贡献159筒，占销量55.2%；这是拉动客单的主要档位。</li>
-          <li>1—2筒86单、129筒，卖家承担发货运费一半；正向运费合计837元，是最大费用项，要重点关注远距离订单。</li>
+          <li>主推规格：3筒及以上；42单、159筒，占销量55.2%。</li>
+          <li>核对运费：正向运费837元；3筒及以上单均12元，按距离6—15元；1—2筒卖家承担一半。</li>
         </ul>
       </div>
       <div class="bar-panel">
@@ -562,10 +594,10 @@ h1,h2,h3,p,ul{margin-top:0}
         <p>约90个独立买家 · 复购订单与售后</p>
       </header>
       <div class="tips">
-        <h3>经营提示</h3>
+        <h3>经营动作</h3>
         <ul>
-          <li>独立买家约90人，复购买家约28人；复购订单约38单（约30%），复购提醒优先围绕这批老客做。</li>
-          <li>5单7筒退货中3单是包装问题；包装已改为充气缓冲垫+纸箱，之后无投诉差评，继续保持。</li>
+          <li>复购提醒：复购买家约28人；复购订单约38单。</li>
+          <li>包装保持：充气缓冲垫+纸箱；3单包装退货后无投诉差评。</li>
         </ul>
       </div>
       <div class="customer-layout">
@@ -608,10 +640,10 @@ h1,h2,h3,p,ul{margin-top:0}
         <p>营业收入 ¥55,584 → 净回报 ¥4,100</p>
       </header>
       <div class="tips">
-        <h3>经营提示</h3>
+        <h3>经营动作</h3>
         <ul>
-          <li>正向运费837元是最大费用项，平台服务费556元第二；3筒及以上包邮单均12元，距离远时可达15元。</li>
-          <li>净回报4,100元含本人时间，不另计本人工资；平均经营资金约6,000—6,200元。</li>
+          <li>控制运费：正向运费837元，最大费用项；平台服务费556元，第二。</li>
+          <li>核对包邮距离：3筒及以上单均12元，按距离6—15元。</li>
         </ul>
       </div>
       <div class="cost-layout">
@@ -623,7 +655,7 @@ h1,h2,h3,p,ul{margin-top:0}
         </div>
         <aside class="margin-panel">
           <h3>利润刻度</h3>
-          <div class="margin-big">¥4,100<small>净回报 · 含本人时间</small></div>
+          <div class="margin-big">¥4,100<small>净回报</small></div>
           <div class="margin-row"><div class="margin-row-head"><span>毛利率</span><strong>11.4%</strong></div><div class="meter"><span style="width:95%"></span></div></div>
           <div class="margin-row margin-row--net"><div class="margin-row-head"><span>净利率</span><strong>7.4%</strong></div><div class="meter"><span style="width:61.7%"></span></div></div>
           <p class="margin-foot">单筒净利约14元，单均净利约32元。期间费用与平台服务费合计2,236元，占营业收入4.0%。</p>
@@ -632,38 +664,82 @@ h1,h2,h3,p,ul{margin-top:0}
     </div>
   </section>
 
-  <section class="screen view" data-view="risk" aria-labelledby="title-risk">
+  <section class="screen view" data-view="calculator" aria-labelledby="title-calculator">
     <div class="view-inner">
       <div class="view-nav"><a class="back" href="#/">← 返回首页</a><span class="view-brand">羽毛球独立转售账本</span></div>
       <header class="view-top">
-        <h2 id="title-risk">情景压力</h2>
-        <p>来自复算表压力测试的模型情景，不是历史 A/B 实验</p>
+        <h2 id="title-calculator">利润核算</h2>
+        <p>按型号记录进价；销售时输入售价、型号、筒数、邮费，核算毛利与净利</p>
       </header>
       <div class="tips">
-        <h3>经营提示</h3>
+        <h3>核算口径</h3>
         <ul>
-          <li>券后价差收窄至8%时，净回报约2,211元；下单前按券后价差测算，至少保留10%价差才下单。</li>
-          <li>销量下降20%时净回报约3,205元，当前净利率只有7.4%，对价格和销量变化比较敏感。</li>
+          <li>先更新下方“型号进价记录”，进价自动保存；每笔销售使用对应型号的保存进价。</li>
+          <li>毛利 = 售价 × 筒数 − 进价 × 筒数；净利 = 毛利 − 包装 − 邮费 − 平台抽成 − 其他每单成本。</li>
         </ul>
       </div>
-      <div class="risk-layout">
-        <p class="risk-copy">基准净回报为 <strong>¥4,100</strong>。在外部条件变化时，券后价差、采购价、销量与库存价格是几个主要变量；在“券后价差收窄至8%”或“销量下降20%”等情景下，净回报降至约 <strong>¥2,211</strong>—<strong>¥3,205</strong>。</p>
-        <div>
-          <div class="table-scroll">
-            <table class="data-table" aria-label="情景测算">
-              <thead><tr><th>情景</th><th>净回报</th><th>净利率</th></tr></thead>
-              <tbody id="riskBody"></tbody>
-            </table>
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <h3 class="block-title">销售核算</h3>
+          <div class="calc-form">
+            <label class="calc-field">型号<select id="calcModel"></select></label>
+            <label class="calc-field">销售价（元/筒）<input id="calcPrice" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            <label class="calc-field">销售数量（筒）<input id="calcQty" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+            <label class="calc-field">本单邮费（元）<input id="calcShipping" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
+            <label class="calc-field">包装成本（元/筒）<input id="calcPack" type="number" min="0" step="0.01" inputmode="decimal" value="1.5"></label>
+            <label class="calc-field">平台抽成（%）<input id="calcRate" type="number" min="0" step="0.1" inputmode="decimal" value="1"></label>
+            <label class="calc-field">其他每单成本（元）<input id="calcOther" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
           </div>
-          <p class="risk-foot">选取7个代表性情景；完整情景与假设见经营数据复算表的压力测试页。</p>
+          <p class="calc-formula">其他每单成本可填推广、会员分摊等；包装默认 1.5 元/筒，平台抽成默认 1%，都可修改。</p>
+          <div class="calc-actions">
+            <button type="button" class="btn btn--primary" id="calcSave">保存销售记录</button>
+          </div>
+          <p class="calc-status" id="calcStatus" aria-live="polite"></p>
         </div>
+        <aside class="calc-result" aria-live="polite">
+          <h3 class="block-title">本次核算</h3>
+          <span class="calc-net-label">净利</span>
+          <div class="calc-net" id="calcNet">¥0.00</div>
+          <span class="calc-margin" id="calcMargin">净利率 0.0%</span>
+          <div class="calc-grid">
+            <div class="calc-item"><span>营业收入</span><strong id="calcRevenue">¥0.00</strong></div>
+            <div class="calc-item"><span>采购成本</span><strong id="calcPurchaseCost">¥0.00</strong></div>
+            <div class="calc-item"><span>毛利</span><strong id="calcGross">¥0.00</strong></div>
+            <div class="calc-item"><span>平台抽成</span><strong id="calcCommission">¥0.00</strong></div>
+            <div class="calc-item"><span>包装</span><strong id="calcPackaging">¥0.00</strong></div>
+            <div class="calc-item"><span>邮费</span><strong id="calcShippingOut">¥0.00</strong></div>
+            <div class="calc-item"><span>其他成本</span><strong id="calcOtherOut">¥0.00</strong></div>
+            <div class="calc-item"><span>每筒净利</span><strong id="calcNetTube">¥0.00</strong></div>
+          </div>
+          <p class="calc-hint">本次使用进价：<strong id="calcPurchaseView">¥0.00</strong></p>
+        </aside>
+      </div>
+      <div class="calc-block">
+        <div class="calc-head"><h3 class="block-title">型号进价记录</h3><button type="button" class="btn" id="calcResetPrices">恢复默认进价</button></div>
+        <div class="table-scroll">
+          <table class="data-table" aria-label="型号进价记录">
+            <thead><tr><th>型号</th><th>参考售价（元/筒）</th><th>进价（元/筒，可改）</th><th>单筒毛利（元）</th></tr></thead>
+            <tbody id="calcPriceTable"></tbody>
+          </table>
+        </div>
+        <p class="calc-foot">进价修改后自动记录在当前浏览器；销售核算使用这里保存的进价。</p>
+      </div>
+      <div class="calc-block">
+        <div class="calc-head"><h3 class="block-title">销售记录</h3><div><button type="button" class="btn" id="calcExport">导出 CSV</button> <button type="button" class="btn" id="calcClearSales">清空记录</button></div></div>
+        <div class="table-scroll">
+          <table class="data-table" aria-label="销售记录">
+            <thead><tr><th>时间</th><th>型号</th><th>售价（元/筒）</th><th>数量（筒）</th><th>邮费（元）</th><th>毛利（元）</th><th>净利（元）</th><th>净利率</th></tr></thead>
+            <tbody id="calcSalesTable"></tbody>
+          </table>
+        </div>
+        <p class="calc-foot">记录保存在当前浏览器本地，不会上传；可用“导出 CSV”留档。</p>
       </div>
     </div>
   </section>
 </main>
 
 <script>
-const DATA = {"meta": {"period": "2025年4月—12月", "saleMonths": "7个出货月", "closedMonths": "6月、11月停售", "orders": 128, "tubes": 288, "revenue": 55584, "gross": 6336, "grossMargin": 0.113989637305699, "net": 4100, "netMargin": 0.073762233736327, "avgPrice": 193, "avgCost": 171, "avgOrderTubes": 2.25, "returnOrders": 5, "returnTubes": 7, "returnOrderRate": 0.03759398496240601, "returnTubeRate": 0.023728813559322035, "dataNote": "", "sourceDoc": "羽毛球转售项目经历-最终版.docx", "sourceXlsx": "羽毛球转售项目-经营数据复算表.xlsx", "avgCapitalNote": "平均经营资金约6,000—6,200元，未逐笔清点", "returnNote": "净回报含本人时间，未另计本人工资"}, "skus": [{"name": "AS05", "sell": 180, "cost": 159, "gross": 21, "volume": 62, "revenue": 11160, "share": 0.215}, {"name": "红超", "sell": 215, "cost": 190, "gross": 25, "volume": 79, "revenue": 16985, "share": 0.27399999999999997}, {"name": "金红超", "sell": 255, "cost": 224, "gross": 31, "volume": 1, "revenue": 255, "share": 0.003}, {"name": "F1", "sell": 198, "cost": 174, "gross": 24, "volume": 8, "revenue": 1584, "share": 0.027999999999999997}, {"name": "F2", "sell": 185, "cost": 164, "gross": 21, "volume": 66, "revenue": 12210, "share": 0.22899999999999998}, {"name": "F3", "sell": 175, "cost": 155, "gross": 20, "volume": 17, "revenue": 2975, "share": 0.059000000000000004}, {"name": "F4", "sell": 165, "cost": 147, "gross": 18, "volume": 19, "revenue": 3135, "share": 0.066}, {"name": "Super", "sell": 180, "cost": 162, "gross": 18, "volume": 16, "revenue": 2880, "share": 0.055999999999999994}, {"name": "Ultimate", "sell": 220, "cost": 196, "gross": 24, "volume": 20, "revenue": 4400, "share": 0.069}], "channels": [{"name": "闲鱼线上散客", "orders": 55, "tubes": 90, "revenue": 17370}, {"name": "校内二手平台", "orders": 32, "tubes": 72, "revenue": 13896}, {"name": "羽毛球社群", "orders": 35, "tubes": 78, "revenue": 15054}, {"name": "院队 / 俱乐部团购", "orders": 6, "tubes": 48, "revenue": 9264}], "orderBands": [{"name": "1—2 筒", "orders": 86, "avg": "1.5 筒（129 筒）", "shipping": "卖家承担发货运费的一半，平均约 7—9 元/单"}, {"name": "3 筒及以上", "orders": 42, "avg": "3.79 筒（159 筒）", "shipping": "卖家包邮，单均 12 元，按距离 6—15 元"}], "salesWindows": [{"label": "第一段", "months": "4—5 月", "orders": 32}, {"label": "第二段", "months": "7—9 月", "orders": 56}, {"label": "第三段", "months": "10 月 1—10 日", "orders": 24}, {"label": "第四段", "months": "12 月", "orders": 16}], "monthly": [{"label": "4月", "orders": 15, "bulkOrders": 5, "smallOrders": 10, "tubes": 34, "revenue": 6562, "gross": 748, "net": 453.54, "margin": 0.0691165041145992}, {"label": "5月", "orders": 17, "bulkOrders": 5, "smallOrders": 12, "tubes": 38, "revenue": 7334, "gross": 836, "net": 549.22, "margin": 0.0748871693482411}, {"label": "6月（停售）", "orders": 0, "bulkOrders": 0, "smallOrders": 0, "tubes": 0, "revenue": 0, "gross": 0, "net": 0, "margin": 0}, {"label": "7月", "orders": 18, "bulkOrders": 6, "smallOrders": 12, "tubes": 40, "revenue": 7720, "gross": 880, "net": 571.42, "margin": 0.0740187823834197}, {"label": "8月", "orders": 20, "bulkOrders": 7, "smallOrders": 13, "tubes": 45, "revenue": 8685, "gross": 990, "net": 642.52, "margin": 0.0739810017271157}, {"label": "9月", "orders": 18, "bulkOrders": 6, "smallOrders": 12, "tubes": 41, "revenue": 7913, "gross": 902, "net": 590.0, "margin": 0.0745602173638317}, {"label": "10月1—10日", "orders": 24, "bulkOrders": 8, "smallOrders": 16, "tubes": 54, "revenue": 10422, "gross": 1188, "net": 774.28, "margin": 0.0742928420648628}, {"label": "11月（停售）", "orders": 0, "bulkOrders": 0, "smallOrders": 0, "tubes": 0, "revenue": 0, "gross": 0, "net": 0, "margin": 0}, {"label": "12月", "orders": 16, "bulkOrders": 5, "smallOrders": 11, "tubes": 36, "revenue": 6948, "gross": 792, "net": 518.89, "margin": 0.0746826424870466}], "pressure": [{"label": "基准", "assumption": "基准参数", "net": 4099.885, "margin": 0.0737601647956246, "desc": "主口径"}, {"label": "1—2筒运费取上限", "assumption": "9.0元/单，卖家50%", "net": 4046.135, "margin": 0.0727931599021301, "desc": "单因素：运费取区间上限"}, {"label": "采购价+3%", "assumption": "171→176.13元/筒", "net": 2622.445, "margin": 0.0471798539147956, "desc": "单因素：采购上行"}, {"label": "平台服务费1.5%", "assumption": "1%→1.5%", "net": 3821.965, "margin": 0.0687601647956247, "desc": "单因素：费率上行"}, {"label": "退货翻倍且半数不可再售", "assumption": "10单14筒，其中7筒不可再售", "net": 2838.96, "margin": 0.0510751295336788, "desc": "单因素：售后恶化"}, {"label": "售价下降3%", "assumption": "193→187.21元/筒", "net": 2432.365, "margin": 0.0437601647956247, "desc": "单因素：价格下行"}, {"label": "券后价差收窄至8%", "assumption": "采购价171→177.56元/筒（售价×92%）", "net": 2210.605, "margin": 0.0397705274899252, "desc": "外部：券收紧"}, {"label": "销量下降20%", "assumption": "限流、限购或需求走弱；固定费用不变", "net": 3204.708, "margin": 0.072069030656304, "desc": "外部：流量/账号"}, {"label": "一批48筒库存跌价20%", "assumption": "48×171×20%", "net": 2458.285, "margin": 0.044226486039148, "desc": "外部：行情下跌"}, {"label": "组合压力", "assumption": "采购+3%、平台费1.5%、1—2筒运费9元、退货翻倍但仍可再售", "net": 2226.85, "margin": 0.0400627878526195, "desc": "四项叠加"}], "buyers": {"uniqueBuyers": 90, "repeatOrders": 38, "repeatOrderShare": 0.296875, "repeatBuyers": 28, "repeatBuyerShare": 0.311111111111111, "avgOrdersPerBuyer": 1.42222222222222, "oneTimeBuyers": 62}, "inventory": {"batches": 7, "batchMin": 36, "batchMax": 48, "avgBatch": 41.1428571428571, "avgInventory": 36, "turns": 8, "turnDays": 33.75, "capitalMin": 6156, "capitalMax": 8208, "avgCapital": 6156}, "facts": {"skuTop": "红超 79 筒，占 27.4%，为销量最高型号；AS05 62 筒、F2 66 筒，三款合计 207 筒，占 71.9%。", "b2b": "院队/俱乐部团购 6 单、48 筒，占销量 16.7%；来自熟人介绍，按正常市场价报价，给对接朋友两瓶饮料作为返利（未计入成本），后续有复购提醒。", "afterSales": "5 单 7 筒退货：3 单包装问题、2 单无理由；退回 7 筒可二次销售。包装由单一纸箱改为充气缓冲垫+纸箱后，调整后未再出现投诉或差评。", "inventoryNote": "期末库存 0 筒；全年采购 288 筒、销售 288 筒；平均库存约 36 筒，按 270 天经营期计周转约 34 天。", "buyerNote": "独立买家约 90 人；复购订单约 38 单（约 30%）；复购买家约 28 人。", "qualityNote": "早期 2 条包装负评，调整后无投诉差评。"}};
+const DATA = {"meta": {"period": "2025年4月—12月", "saleMonths": "7个出货月", "closedMonths": "6月、11月停售", "orders": 128, "tubes": 288, "revenue": 55584, "gross": 6336, "grossMargin": 0.113989637305699, "net": 4100, "netMargin": 0.073762233736327, "avgPrice": 193, "avgCost": 171, "avgOrderTubes": 2.25, "returnOrders": 5, "returnTubes": 7, "returnOrderRate": 0.03759398496240601, "returnTubeRate": 0.023728813559322035}, "skus": [{"name": "AS05", "sell": 180, "cost": 159, "gross": 21, "volume": 62, "revenue": 11160, "share": 0.215}, {"name": "红超", "sell": 215, "cost": 190, "gross": 25, "volume": 79, "revenue": 16985, "share": 0.27399999999999997}, {"name": "金红超", "sell": 255, "cost": 224, "gross": 31, "volume": 1, "revenue": 255, "share": 0.003}, {"name": "F1", "sell": 198, "cost": 174, "gross": 24, "volume": 8, "revenue": 1584, "share": 0.027999999999999997}, {"name": "F2", "sell": 185, "cost": 164, "gross": 21, "volume": 66, "revenue": 12210, "share": 0.22899999999999998}, {"name": "F3", "sell": 175, "cost": 155, "gross": 20, "volume": 17, "revenue": 2975, "share": 0.059000000000000004}, {"name": "F4", "sell": 165, "cost": 147, "gross": 18, "volume": 19, "revenue": 3135, "share": 0.066}, {"name": "Super", "sell": 180, "cost": 162, "gross": 18, "volume": 16, "revenue": 2880, "share": 0.055999999999999994}, {"name": "Ultimate", "sell": 220, "cost": 196, "gross": 24, "volume": 20, "revenue": 4400, "share": 0.069}], "channels": [{"name": "闲鱼线上散客", "orders": 55, "tubes": 90, "revenue": 17370}, {"name": "校内二手平台", "orders": 32, "tubes": 72, "revenue": 13896}, {"name": "羽毛球社群", "orders": 35, "tubes": 78, "revenue": 15054}, {"name": "院队 / 俱乐部团购", "orders": 6, "tubes": 48, "revenue": 9264}], "salesWindows": [{"label": "第一段", "months": "4—5 月", "orders": 32}, {"label": "第二段", "months": "7—9 月", "orders": 56}, {"label": "第三段", "months": "10 月 1—10 日", "orders": 24}, {"label": "第四段", "months": "12 月", "orders": 16}], "monthly": [{"label": "4月", "orders": 15, "bulkOrders": 5, "smallOrders": 10, "tubes": 34, "revenue": 6562, "gross": 748, "net": 453.54, "margin": 0.0691165041145992}, {"label": "5月", "orders": 17, "bulkOrders": 5, "smallOrders": 12, "tubes": 38, "revenue": 7334, "gross": 836, "net": 549.22, "margin": 0.0748871693482411}, {"label": "6月（停售）", "orders": 0, "bulkOrders": 0, "smallOrders": 0, "tubes": 0, "revenue": 0, "gross": 0, "net": 0, "margin": 0}, {"label": "7月", "orders": 18, "bulkOrders": 6, "smallOrders": 12, "tubes": 40, "revenue": 7720, "gross": 880, "net": 571.42, "margin": 0.0740187823834197}, {"label": "8月", "orders": 20, "bulkOrders": 7, "smallOrders": 13, "tubes": 45, "revenue": 8685, "gross": 990, "net": 642.52, "margin": 0.0739810017271157}, {"label": "9月", "orders": 18, "bulkOrders": 6, "smallOrders": 12, "tubes": 41, "revenue": 7913, "gross": 902, "net": 590.0, "margin": 0.0745602173638317}, {"label": "10月1—10日", "orders": 24, "bulkOrders": 8, "smallOrders": 16, "tubes": 54, "revenue": 10422, "gross": 1188, "net": 774.28, "margin": 0.0742928420648628}, {"label": "11月（停售）", "orders": 0, "bulkOrders": 0, "smallOrders": 0, "tubes": 0, "revenue": 0, "gross": 0, "net": 0, "margin": 0}, {"label": "12月", "orders": 16, "bulkOrders": 5, "smallOrders": 11, "tubes": 36, "revenue": 6948, "gross": 792, "net": 518.89, "margin": 0.0746826424870466}], "facts": {"b2b": "院队/俱乐部团购 6 单、48 筒，占销量 16.7%；来自熟人介绍，按正常市场价报价，给对接朋友两瓶饮料作为返利（未计入成本），后续有复购提醒。"}};
 </script>
 <script>
 /*!
@@ -704,7 +780,7 @@ const DATA = {"meta": {"period": "2025年4月—12月", "saleMonths": "7个出�
   const initialized = { sku:false, channels:false, monthly:false };
   const titles = {
     overview:'经营总览', sku:'型号组合', channels:'渠道表现', monthly:'出货节奏',
-    orders:'客单与运费', customers:'客户与复购', cost:'成本与利润', risk:'情景压力'
+    orders:'客单与运费', customers:'客户与复购', cost:'成本与利润', calculator:'利润核算'
   };
 
   // ---------- SKU ----------
@@ -890,7 +966,7 @@ const DATA = {"meta": {"period": "2025年4月—12月", "saleMonths": "7个出�
     const status=document.getElementById('monthStatus');
     if(!m.orders) status.textContent='本月停售，不分配订单与营收；库存留到后续出货窗口。';
     else if(selectedMonth<=1) status.textContent='4—5月为第一段，订单32单；6月停售。';
-    else if(selectedMonth<=5) status.textContent='7—9月为第二段，订单56单；这是四个窗口中的最高一段。';
+    else if(selectedMonth<=5) status.textContent='7—9月为第二段，订单56单；为四段最高。';
     else if(selectedMonth===6) status.textContent='10月1—10日为第三段，订单24单；11月停售。';
     else if(selectedMonth===8) status.textContent='12月为第四段，订单16单；年末库存清零。';
     if(monthChart){
@@ -946,12 +1022,176 @@ const DATA = {"meta": {"period": "2025年4月—12月", "saleMonths": "7个出�
     }).join('');
   }
 
-  // ---------- RISK ----------
-  function renderRisk(){
-    const wanted=['基准','券后价差收窄至8%','销量下降20%','退货翻倍且半数不可再售','采购价+3%','一批48筒库存跌价20%','组合压力'];
-    const rows=DATA.pressure.filter(d=>wanted.includes(d.label));
-    document.getElementById('riskBody').innerHTML=rows.map(d=>`
-      <tr><td>${d.label}</td><td>${yuan(d.net)}<span style="display:block;font-size:.72rem;line-height:1.5;color:#4D5260;white-space:normal">${d.assumption||''}</span></td><td>${pct(d.margin)}</td></tr>`).join('');
+  // ---------- PROFIT CALCULATOR ----------
+  const CALC_KEY = 'badminton-ledger.calc.v1';
+  const defaultPrices = Object.fromEntries(DATA.skus.map(s => [s.name, s.cost]));
+  const money2 = (n) => {
+    const v = Number(n) || 0;
+    return (v < 0 ? '-¥' : '¥') + Math.abs(v).toLocaleString('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2});
+  };
+  function loadCalcState(){
+    const fallback = { prices:{...defaultPrices}, sales:[] };
+    try {
+      const raw = localStorage.getItem(CALC_KEY);
+      if(!raw) return fallback;
+      const obj = JSON.parse(raw);
+      const prices = {...defaultPrices};
+      for(const s of DATA.skus){
+        if(obj && obj.prices && Number.isFinite(Number(obj.prices[s.name]))) prices[s.name] = Number(obj.prices[s.name]);
+      }
+      return { prices, sales: Array.isArray(obj?.sales) ? obj.sales : [] };
+    } catch(e) { return fallback; }
+  }
+  const calcState = loadCalcState();
+  function saveCalcState(){
+    try { localStorage.setItem(CALC_KEY, JSON.stringify(calcState)); return true; }
+    catch(e) { return false; }
+  }
+  function calcNum(id){
+    const v = parseFloat(document.getElementById(id).value);
+    return Number.isFinite(v) ? v : 0;
+  }
+  function calcStatus(text){ document.getElementById('calcStatus').textContent = text; }
+  const calcModel = document.getElementById('calcModel');
+  function fillCalcModelOptions(){
+    calcModel.innerHTML = DATA.skus.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+    calcModel.value = '红超';
+  }
+  function setCalcSalePriceDefault(name){
+    const s = DATA.skus.find(x => x.name === name);
+    if(s) document.getElementById('calcPrice').value = s.sell;
+  }
+  function getCalcValues(){
+    const model = calcModel.value;
+    const salePrice = Math.max(0, calcNum('calcPrice'));
+    const qty = Math.max(1, Math.floor(calcNum('calcQty') || 1));
+    const shipping = Math.max(0, calcNum('calcShipping'));
+    const packagingPerTube = Math.max(0, calcNum('calcPack'));
+    const ratePct = Math.max(0, calcNum('calcRate'));
+    const other = Math.max(0, calcNum('calcOther'));
+    const purchasePrice = calcState.prices[model] ?? defaultPrices[model] ?? 0;
+    const revenue = salePrice * qty;
+    const purchaseCost = purchasePrice * qty;
+    const gross = revenue - purchaseCost;
+    const commission = revenue * ratePct / 100;
+    const packaging = packagingPerTube * qty;
+    const net = gross - packaging - shipping - commission - other;
+    return { model, salePrice, qty, shipping, packagingPerTube, ratePct, other, purchasePrice, revenue, purchaseCost, gross, commission, packaging, net, netMargin: revenue > 0 ? net / revenue : 0, perTube: qty > 0 ? net / qty : 0 };
+  }
+  function calculateSale(){
+    const v = getCalcValues();
+    document.getElementById('calcNet').textContent = money2(v.net);
+    document.getElementById('calcMargin').textContent = '净利率 ' + (v.revenue > 0 ? pct(v.netMargin) : '0.0%');
+    document.getElementById('calcRevenue').textContent = money2(v.revenue);
+    document.getElementById('calcPurchaseCost').textContent = money2(v.purchaseCost);
+    document.getElementById('calcGross').textContent = money2(v.gross);
+    document.getElementById('calcCommission').textContent = money2(v.commission);
+    document.getElementById('calcPackaging').textContent = money2(v.packaging);
+    document.getElementById('calcShippingOut').textContent = money2(v.shipping);
+    document.getElementById('calcOtherOut').textContent = money2(v.other);
+    document.getElementById('calcNetTube').textContent = money2(v.perTube);
+    document.getElementById('calcPurchaseView').textContent = money2(v.purchasePrice);
+    return v;
+  }
+  function renderPriceTable(){
+    const body = document.getElementById('calcPriceTable');
+    body.innerHTML = DATA.skus.map(s => {
+      const price = calcState.prices[s.name] ?? s.cost;
+      return `<tr>
+        <td>${s.name}</td>
+        <td>${money2(s.sell)}</td>
+        <td><input class="calc-price-input" data-price-model="${s.name}" type="number" min="0" step="0.01" inputmode="decimal" value="${price.toFixed(2)}" aria-label="${s.name}进价"></td>
+        <td class="calc-gross">${money2(s.sell - price)}</td>
+      </tr>`;
+    }).join('');
+    body.querySelectorAll('.calc-price-input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const name = inp.dataset.priceModel;
+        const value = parseFloat(inp.value);
+        if(!Number.isFinite(value) || value < 0) return;
+        calcState.prices[name] = value;
+        saveCalcState();
+        const s = DATA.skus.find(x => x.name === name);
+        const row = inp.closest('tr');
+        if(row) row.querySelector('.calc-gross').textContent = money2(s.sell - value);
+        if(name === calcModel.value) calculateSale();
+      });
+    });
+  }
+  function renderSalesTable(){
+    const body = document.getElementById('calcSalesTable');
+    if(!calcState.sales.length){
+      body.innerHTML = '<tr><td colspan="9">暂无销售记录</td></tr>';
+      return;
+    }
+    body.innerHTML = calcState.sales.slice(0, 100).map(r => `<tr>
+      <td>${r.time}</td><td>${r.model}</td><td>${money2(r.salePrice)}</td><td>${fmt(r.qty)}</td>
+      <td>${money2(r.purchasePrice)}</td><td>${money2(r.shipping)}</td><td>${money2(r.gross)}</td>
+      <td>${money2(r.net)}</td><td>${pct(r.netMargin)}</td>
+    </tr>`).join('');
+  }
+  function saveSaleRecord(){
+    const v = getCalcValues();
+    if(!(v.salePrice > 0)) { calcStatus('请输入销售价（元/筒）'); return; }
+    const record = {
+      id: Date.now(),
+      time: new Date().toLocaleString('zh-CN', {hour12:false}),
+      model: v.model, salePrice: v.salePrice, qty: v.qty, shipping: v.shipping,
+      packagingPerTube: v.packagingPerTube, ratePct: v.ratePct, other: v.other,
+      purchasePrice: v.purchasePrice, revenue: v.revenue, purchaseCost: v.purchaseCost,
+      gross: v.gross, commission: v.commission, packaging: v.packaging, net: v.net,
+      netMargin: v.netMargin, perTube: v.perTube
+    };
+    calcState.sales.unshift(record);
+    if(calcState.sales.length > 100) calcState.sales.length = 100;
+    renderSalesTable();
+    calcStatus(saveCalcState() ? '销售记录已保存到当前浏览器' : '浏览器禁止本地保存，销售记录仅本次有效');
+  }
+  function exportSalesCsv(){
+    if(!calcState.sales.length){ calcStatus('暂无销售记录可导出'); return; }
+    const header = ['时间','型号','售价','数量','进价','邮费','包装','平台抽成','其他成本','毛利','净利','净利率'];
+    const rows = calcState.sales.map(r => [
+      r.time, r.model, r.salePrice, r.qty, r.purchasePrice, r.shipping, r.packaging, r.commission, r.other,
+      r.gross, r.net, (r.netMargin * 100).toFixed(2) + '%'
+    ]);
+    const csv = '\uFEFF' + [header, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '羽毛球销售核算记录.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    calcStatus('已导出销售记录 CSV');
+  }
+  function initCalculator(){
+    fillCalcModelOptions();
+    setCalcSalePriceDefault(calcModel.value);
+    renderPriceTable();
+    renderSalesTable();
+    calcModel.addEventListener('change', () => { setCalcSalePriceDefault(calcModel.value); calculateSale(); calcStatus(''); });
+    ['calcPrice','calcQty','calcShipping','calcPack','calcRate','calcOther'].forEach(id => document.getElementById(id).addEventListener('input', calculateSale));
+    document.getElementById('calcSave').addEventListener('click', saveSaleRecord);
+    document.getElementById('calcExport').addEventListener('click', exportSalesCsv);
+    document.getElementById('calcClearSales').addEventListener('click', () => {
+      if(!calcState.sales.length) return;
+      if(confirm('清空全部销售记录？此操作不可恢复。')){
+        calcState.sales = [];
+        renderSalesTable();
+        calcStatus(saveCalcState() ? '销售记录已清空' : '浏览器禁止本地保存');
+      }
+    });
+    document.getElementById('calcResetPrices').addEventListener('click', () => {
+      if(!confirm('恢复默认进价？已保存的进价会被覆盖。')) return;
+      calcState.prices = {...defaultPrices};
+      renderPriceTable();
+      saveCalcState();
+      calculateSale();
+      calcStatus('已恢复默认进价');
+    });
+    calculateSale();
   }
 
   // ---------- ROUTER ----------
@@ -971,7 +1211,7 @@ const DATA = {"meta": {"period": "2025年4月—12月", "saleMonths": "7个出�
   }
   window.addEventListener('hashchange', ()=>showRoute(routeFromHash()));
   renderBridge();
-  renderRisk();
+  initCalculator();
   showRoute(routeFromHash());
 })();
 </script>
